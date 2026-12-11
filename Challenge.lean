@@ -63,7 +63,12 @@ def count5Tuples (N : Nat) (P : Fin N → Fin N → Fin N → Fin N → Fin N �
         finSum N (fun i3 =>
           finSum N (fun i4 =>
             if h : i0 < i1 ∧ i1 < i2 ∧ i2 < i3 ∧ i3 < i4 ∧ i4 < N then
-              if P ⟨i0, by omega⟩ ⟨i1, by omega⟩ ⟨i2, by omega⟩ ⟨i3, by omega⟩ ⟨i4, by omega⟩
+              if P
+                ⟨i0, Nat.lt_trans h.1 (Nat.lt_trans h.2.1 (Nat.lt_trans h.2.2.1 (Nat.lt_trans h.2.2.2.1 h.2.2.2.2)))⟩
+                ⟨i1, Nat.lt_trans h.2.1 (Nat.lt_trans h.2.2.1 (Nat.lt_trans h.2.2.2.1 h.2.2.2.2))⟩
+                ⟨i2, Nat.lt_trans h.2.2.1 (Nat.lt_trans h.2.2.2.1 h.2.2.2.2)⟩
+                ⟨i3, Nat.lt_trans h.2.2.2.1 h.2.2.2.2⟩
+                ⟨i4, h.2.2.2.2⟩
               then 1 else 0
             else 0)))))
 

@@ -22,9 +22,11 @@ namespace ErdosC89b
 
 /-! ## Section 1: Pure Init Finite Sums, Depth-8 Checkers & Involution Invariance -/
 
-@[expose] public def finSum : Nat → (Nat → Nat) → Nat
+@[expose] public section
+def finSum : Nat → (Nat → Nat) → Nat
   | 0, _ => 0
   | n + 1, f => finSum n f + f n
+end
 
 def finSumInt : Nat → (Nat → Int) → Int
   | 0, _ => 0
@@ -444,13 +446,15 @@ theorem finSumInt_involution (n : Nat) (g : Nat → Nat)
 
 /-! ## Section 2: Canonical Monochromatic K_5 Count & Finite Probabilistic Blow-Up Theorem (∀ N ≥ 5) -/
 
-@[expose] public def isAllColorK5 {N : Nat} (b : Bool) (c : Fin N → Fin N → Bool) (i0 i1 i2 i3 i4 : Fin N) : Bool :=
+@[expose] public section
+def isAllColorK5 {N : Nat} (b : Bool) (c : Fin N → Fin N → Bool) (i0 i1 i2 i3 i4 : Fin N) : Bool :=
   (c i0 i1 == b) && (c i0 i2 == b) && (c i0 i3 == b) && (c i0 i4 == b) &&
   (c i1 i2 == b) && (c i1 i3 == b) && (c i1 i4 == b) &&
   (c i2 i3 == b) && (c i2 i4 == b) && (c i3 i4 == b)
 
-@[expose] public def isMonoK5 {N : Nat} (c : Fin N → Fin N → Bool) (i0 i1 i2 i3 i4 : Fin N) : Bool :=
+def isMonoK5 {N : Nat} (c : Fin N → Fin N → Bool) (i0 i1 i2 i3 i4 : Fin N) : Bool :=
   isAllColorK5 true c i0 i1 i2 i3 i4 || isAllColorK5 false c i0 i1 i2 i3 i4
+end
 
 theorem isMonoK5_add (c : Fin N → Fin N → Bool) (i0 i1 i2 i3 i4 : Fin N) :
     (if isMonoK5 c i0 i1 i2 i3 i4 then 1 else 0) =
@@ -459,22 +463,29 @@ theorem isMonoK5_add (c : Fin N → Fin N → Bool) (i0 i1 i2 i3 i4 : Fin N) :
   unfold isMonoK5 isAllColorK5
   cases c i0 i1 <;> simp
 
-@[expose] public def count5Tuples (N : Nat) (P : Fin N → Fin N → Fin N → Fin N → Fin N → Bool) : Nat :=
+@[expose] public section
+def count5Tuples (N : Nat) (P : Fin N → Fin N → Fin N → Fin N → Fin N → Bool) : Nat :=
   finSum N (fun i0 =>
     finSum N (fun i1 =>
       finSum N (fun i2 =>
         finSum N (fun i3 =>
           finSum N (fun i4 =>
             if h : i0 < i1 ∧ i1 < i2 ∧ i2 < i3 ∧ i3 < i4 ∧ i4 < N then
-              if P ⟨i0, by omega⟩ ⟨i1, by omega⟩ ⟨i2, by omega⟩ ⟨i3, by omega⟩ ⟨i4, by omega⟩
+              if P
+                ⟨i0, Nat.lt_trans h.1 (Nat.lt_trans h.2.1 (Nat.lt_trans h.2.2.1 (Nat.lt_trans h.2.2.2.1 h.2.2.2.2)))⟩
+                ⟨i1, Nat.lt_trans h.2.1 (Nat.lt_trans h.2.2.1 (Nat.lt_trans h.2.2.2.1 h.2.2.2.2))⟩
+                ⟨i2, Nat.lt_trans h.2.2.1 (Nat.lt_trans h.2.2.2.1 h.2.2.2.2)⟩
+                ⟨i3, Nat.lt_trans h.2.2.2.1 h.2.2.2.2⟩
+                ⟨i4, h.2.2.2.2⟩
               then 1 else 0
             else 0)))))
 
-@[expose] public def monoK5Count (N : Nat) (c : Fin N → Fin N → Bool) : Nat :=
+def monoK5Count (N : Nat) (c : Fin N → Fin N → Bool) : Nat :=
   count5Tuples N (isMonoK5 c)
 
-@[expose] public def choose5 (N : Nat) : Nat :=
+def choose5 (N : Nat) : Nat :=
   count5Tuples N (fun _ _ _ _ _ => true)
+end
 
 def prod10 (W : Nat → Nat → Nat) (x0 x1 x2 x3 x4 : Nat) : Nat :=
   W x0 x1 * W x0 x2 * W x0 x3 * W x0 x4 *
