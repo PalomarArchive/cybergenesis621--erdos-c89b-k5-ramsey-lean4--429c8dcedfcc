@@ -1,0 +1,220 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Upper Bound C_89b <= 62996970773869175491 / 38208246329257435856896 (< 0.001648779435) for the Ramsey Multiplicity of K_5
+  description: >-
+    Self-contained standalone Pure Lean 4 Init formalization (zero Mathlib or external dependencies)
+    proving the uniform finite-N upper bound for the Erdős (1962) Ramsey multiplicity constant C_89b
+    of K_5: for every N >= 5, there exists a symmetric 2-edge-coloring c of K_N whose monochromatic
+    K_5 count satisfies monoK5Count N c / choose5 N <= 62996970773869175491 / 38208246329257435856896
+    = 0.00164877943444449888... < 0.001648779435, strictly improving [Pin2026r4]
+    (15058298592194934908767847 / 9131939205947984819238469632 = 0.0016489705256017...) by
+    -1.910911572138e-7. The witness is a 512-part Rank-2 bilinear non-Cayley balanced sign-refinement
+    of [Pin2026r4]'s 256-part binary Cayley step graphon on F_2^8, exploiting the hidden bipartiteness
+    of the 16 fractional offsets (<73, z> = 1 mod 2) so that balanced sign-refinement annihilates all
+    perturbation monomials of degrees 2, 3, 5, 6, 8, and 10, isolating a pure quartic C_4-frustration
+    term minimized by s(x, y) = (-1)^(<x,142><y,135> xor <x,9><y,9>) at p = 299/457 (edge entries in
+    {0, 141/457, 1}). The formalization proves the exact binomial identity 120 * choose5 N =
+    N*(N-1)*(N-2)*(N-3)*(N-4), derives the finite-N coloring existence bound via probabilistic blow-up
+    averaging over finite integer product spaces, reduces the 512-part K_5 homomorphism sum algebraically
+    using 128 exact V_0 gauge-translation automorphisms and stabilizer orbits, and certifies all four
+    compared theorems in Lean's kernel using only standard axioms [propext, Quot.sound, Classical.choice]
+    (zero sorry, zero native_decide).
+  authors:
+    - cybergenesis621
+  responsible_maintainers:
+    - cybergenesis621
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C35
+    - 05D10
+sources:
+  - title: >-
+      An Improved Upper Bound on the Erdős (1962) K_5 Ramsey Multiplicity Constant via Rank-2
+      Bilinear Non-Cayley Sign-Refinement
+    authors:
+      - cybergenesis621
+    type: other
+    id: https://doi.org/10.5281/zenodo.24609497
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Author's companion mathematical note (papers/02_erdos_1962_k5_ramsey_c89b.md) and original
+      single-file Pure Lean 4 Init proof (Erdos_C89b_Breakthrough.lean) archived in
+      cybergenesis621/math at commit a79071215ee6698489da598fcafd4ebf7d978997 and Zenodo DOI
+      10.5281/zenodo.24609497. This standalone repository packages the exact proof under Lean 4.36's
+      module system with a minimal Challenge/Solution split for Palomar Comparator verification.
+  - title: teorth/optimizationproblems — Constant 89b (Ramsey multiplicity constant of K_5)
+    authors:
+      - Terence Tao
+      - Damek Davis
+      - Paata Ivanisvili
+    type: other
+    id: https://teorth.github.io/optimizationproblems/constants/89b.html
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Problem statement and historical upper/lower bounds for C_89b, including PR #425 ([Nutz2026])
+      and independent zero-download CRT replay of the 512-part step-graphon density over all 512^5
+      ordered block tuples by J. SK (@JeetuSK0808, PR #689).
+  - title: "C89b < 0.001648970526: a binary Cayley step graphon (Pin2026r4)"
+    authors:
+      - Ricardo Pinho
+    type: other
+    id: https://github.com/rpinho/math-certificates/tree/1d38853f31112da873c632fb3d3bd05519eb832a/c89b/round4
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Prior best upper bound (15058298592194934908767847 / 9131939205947984819238469632 < 0.001648970526)
+      whose 256-part binary Cayley step graphon is refined by our 512-part non-Cayley balanced sign-refinement.
+  - title: On the number of complete subgraphs contained in certain graphs
+    authors:
+      - Paul Erdős
+    type: paper
+    relationship: background
+    author_endorsement: n/a
+    note: >-
+      Magyar Tud. Akad. Mat. Kutató Int. Közl. 7 (1962), 459-474. Introduced the Ramsey multiplicity
+      constant for K_t and conjectured that uniform random 2-colorings are optimal.
+  - title: New Ramsey multiplicity bounds and search heuristics
+    authors:
+      - Olaf Parczyk
+      - Sebastian Pokutta
+      - Christoph Spiegel
+      - Tibor Szabó
+    type: paper
+    id: https://doi.org/10.1007/s10208-024-09675-6
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Foundations of Computational Mathematics (2024), arXiv:2206.04036. Summarizes earlier bounds
+      [Tho1989]/[Tho1997] and proves the lower bound C_89b >= 0.001524.
+related_formalizations:
+  - id: https://github.com/cybergenesis621/math/tree/a79071215ee6698489da598fcafd4ebf7d978997/proofs/world-records/erdos-c89b-k5-ramsey
+    relationship: adapts
+    note: >-
+      Standalone Lean 4.36 module-system packaging of the author's original single-file Pure Lean 4
+      Init proof (Erdos_C89b_Breakthrough.lean, SHA-256
+      21ecda32282b9c6766e4be6485ba81c1971f3629564c65808444fc886b6f4385), separating the public
+      statement into Challenge.lean and Solution.lean for Palomar Comparator verification while
+      keeping all mathematical definitions and theorem statements unchanged.
+status:
+  scope: >-
+    Unconditionally proves all four compared theorems in Challenge.lean from Pure Lean 4 Init:
+    erdos_1962_k5_ramsey_multiplicity_new_world_record, beats_live_nov2026_world_record_Pin2026r4,
+    erdos_1962_k5_ramsey_multiplicity_decimal_bound, and choose5_formula. Zero external dependencies,
+    zero sorry in Solution modules, zero native_decide. Establishes a new upper bound for C_89b,
+    not the exact value of the constant (which remains open in [0.001524, 0.001648779435]).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: ErdosC89b.erdos_1962_k5_ramsey_multiplicity_new_world_record
+      file: ErdosC89b/Proof.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ErdosC89b.beats_live_nov2026_world_record_Pin2026r4
+      file: ErdosC89b/Proof.lean
+      sorry_count: 0
+      axioms: []
+      comparator_config: comparator.json
+    - declaration: ErdosC89b.erdos_1962_k5_ramsey_multiplicity_decimal_bound
+      file: ErdosC89b/Proof.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ErdosC89b.choose5_formula
+      file: ErdosC89b/Proof.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Quot.sound
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: other
+      framework: nütz (custom mathematical search & algebraic certificate compiler)
+      tool_setup: >-
+        Exact Hessian/spectrum analysis of [Pin2026r4], exhaustive verification of all 2^15 = 32,768
+        Cayley sign lifts, bipartite pure-quartic C_4-frustration optimization yielding the Rank-2
+        bilinear non-Cayley sign rule s(x, y), and orbit-compressed exact integer certificate
+        generation under human direction by cybergenesis621.
+    - method: agent
+      models:
+        - Gemini (Google DeepMind / Antigravity)
+      framework: Antigravity
+      tool_setup: >-
+        AI-assisted Lean 4 Init proof engineering and Lean 4.36 module-system Challenge/Solution
+        packaging for Palomar submission under human direction and review by cybergenesis621.
+  notes: >-
+    Mathematical construction, algebraic reduction, and Pure Lean 4 Init formalization were produced
+    using computer- and AI-assisted workflows (nütz and Antigravity / Gemini) directed and reviewed
+    by cybergenesis621. All four claimed theorems are checked mechanically by Lean 4's kernel with
+    standard axioms only, zero sorry, and zero native_decide.
+fidelity:
+  divergences: >-
+    Instead of defining C_89b via Mathlib's Real and Filter.limsup, Challenge.lean states the
+    strictly stronger uniform finite-N cross-multiplied Nat inequalities for every N >= 5:
+    38208246329257435856896 * monoK5Count N c <= 62996970773869175491 * choose5 N and
+    1000000000000 * monoK5Count N c < 1648779435 * choose5 N, accompanied by choose5_formula proving
+    120 * choose5 N = N*(N-1)*(N-2)*(N-3)*(N-4). Taking N -> infinity immediately yields
+    C_89b <= 62996970773869175491 / 38208246329257435856896 < 0.001648779435. Edge colorings are
+    represented as total symmetric functions c : Fin N -> Fin N -> Bool; diagonal values c i i are
+    never accessed because count5Tuples sums strictly over i0 < i1 < i2 < i3 < i4 < N. In
+    erdos_1962_k5_ramsey_multiplicity_new_world_record, the hypothesis _hN : 5 <= N restricts to the
+    non-vacuous regime choose5 N > 0 (for N < 5 both sides are 0); in the strict decimal bound
+    erdos_1962_k5_ramsey_multiplicity_decimal_bound, hN : 5 <= N is essential.
+review:
+  status: author-verified
+  reviewers:
+    - cybergenesis621
+  notes: >-
+    Definitions, theorem statements, axiom footprints, and Lean 4 / independent C++ kernel replay
+    outputs (1,137 replayed constants) were reviewed by cybergenesis621. Independently, J. SK
+    (@JeetuSK0808) performed a zero-download exact CRT recount of the 512-part step-graphon K_5
+    density over all 512^5 ordered tuples without assuming symmetry (teorth/optimizationproblems
+    PR #425 comment and PR #689, 10 December 2026), reproducing homK5_R512_total =
+    23050182450718221229053342864719740928 and the exact reduced fraction
+    62996970773869175491 / 38208246329257435856896; that independent replay covered the
+    step-graphon density only and did not execute Lean on the finite-N averaging step.
+alignment:
+  namespace: ErdosC89b
+  statements:
+    - source: Uniform finite-N exact rational upper bound on C_89b (62996970773869175491 / 38208246329257435856896)
+      lean: ErdosC89b.erdos_1962_k5_ramsey_multiplicity_new_world_record
+      module: Challenge
+      status: proved
+      note: Certified via 512-part non-Cayley balanced sign-refinement step graphon R512 and finite probabilistic blow-up averaging.
+    - source: Strict rational improvement over [Pin2026r4]
+      lean: ErdosC89b.beats_live_nov2026_world_record_Pin2026r4
+      module: Challenge
+      status: proved
+      note: Exact integer cross-multiplication proved with zero axioms.
+    - source: Uniform finite-N strict 12-digit decimal upper bound (C_89b < 0.001648779435)
+      lean: ErdosC89b.erdos_1962_k5_ramsey_multiplicity_decimal_bound
+      module: Challenge
+      status: proved
+      note: Corollary of the exact rational bound combined with 0 < choose5 N for N >= 5.
+    - source: Exact binomial identity 120 * choose5 N = N*(N-1)*(N-2)*(N-3)*(N-4)
+      lean: ErdosC89b.choose5_formula
+      module: Challenge
+      status: proved
+      note: Confirms choose5 N equals the exact number of 5-element subsets of Fin N.
+acknowledgements: >-
+  Credits to Ricardo Pinho for the 256-part binary Cayley step graphon [Pin2026r4], J. SK
+  (@JeetuSK0808) for the earlier [SK2026] bound and the independent CRT replay of the 512-part
+  graphon density in teorth/optimizationproblems #425 and #689, Terence Tao and the maintainers of
+  teorth/optimizationproblems, and the Lean 4 and Palomar communities.

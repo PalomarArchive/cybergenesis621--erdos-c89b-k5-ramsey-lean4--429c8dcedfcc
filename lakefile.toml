@@ -1,0 +1,15 @@
+name = "erdos_c89b_k5_ramsey"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "ErdosC89b"
+roots = ["ErdosC89b.Proof"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

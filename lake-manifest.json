@@ -1,0 +1,8 @@
+{
+  "version": "1.3.0",
+  "packagesDir": ".lake/packages",
+  "packages": [],
+  "name": "erdos_c89b_k5_ramsey",
+  "lakeDir": ".lake",
+  "fixedToolchain": false
+}

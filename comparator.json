@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErdosC89b.erdos_1962_k5_ramsey_multiplicity_new_world_record",
+    "ErdosC89b.beats_live_nov2026_world_record_Pin2026r4",
+    "ErdosC89b.erdos_1962_k5_ramsey_multiplicity_decimal_bound",
+    "ErdosC89b.choose5_formula"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
