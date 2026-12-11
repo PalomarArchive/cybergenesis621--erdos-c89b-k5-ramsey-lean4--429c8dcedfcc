@@ -1,10 +1,32 @@
 # Erdős (1962) $K_5$ Ramsey Multiplicity Constant ($C_{89b}$): Standalone Pure Lean 4 Proof
 
-This standalone Lean 4 repository (zero external dependencies beyond Lean core `Init`) packages a complete, kernel-checked formal proof of the upper bound on the Erdős (1962) Ramsey multiplicity constant $C_{89b}$ of $K_5$:
+This standalone Lean 4 repository (zero external dependencies beyond Lean core `Init`) packages a complete, kernel-checked formal proof of an upper bound on the Erdős (1962) Ramsey multiplicity constant $C_{89b}$ of $K_5$:
 
 $$C_{89b} := \lim_{n \to \infty} \frac{\min_{c} k_5(K_n, c)}{\binom{n}{5}} \le \frac{62996970773869175491}{38208246329257435856896} = 0.00164877943444449888\ldots < 0.001648779435,$$
 
-strictly improving `[Pin2026r4]` ($15058298592194934908767847 / 9131939205947984819238469632 = 0.0016489705256017\ldots$) by $-1.910911572138 \times 10^{-7}$.
+strictly improving the cited `[Pin2026r4]` benchmark ($15058298592194934908767847 / 9131939205947984819238469632 = 0.0016489705256017\ldots$) by $-1.910911572138 \times 10^{-7}$.
+
+## Finite-Size Formulation & Equivalence to the Asymptotic Bound
+
+For any $M \ge N \ge 5$, restricting a minimizing 2-edge-coloring of $K_M$ to a uniformly sampled $N$-vertex subset preserves its monochromatic $K_5$ density in expectation. Hence $\min_c k_5(K_N, c)/\binom{N}{5}$ is monotonically non-decreasing in $N$ and bounded above by its limit $C_{89b}$. Proving that for every $N \ge 5$ there exists a symmetric 2-edge-coloring $c$ of $K_N$ achieving monochromatic $K_5$ density at most $B$ is therefore an **equivalent formulation** of $C_{89b} \le B$, with the finite cross-multiplied `Nat` inequalities proved directly in Lean without real analysis or `Filter.limsup`.
+
+## Dated Benchmark Comparison (`teorth/optimizationproblems` `constants/89b.md`)
+
+As of **27 November 2026** (original proof commit `cybergenesis621/math@a790712` and `teorth/optimizationproblems` PR `#425`) and remaining unchanged on `constants/89b.md` through **11 December 2026** (after PR `#689`), the competing upper bounds recorded on [`teorth/optimizationproblems` `constants/89b.md`](https://teorth.github.io/optimizationproblems/constants/89b.html) are:
+
+| Upper Bound | Reference & Date | Notes |
+| :--- | :--- | :--- |
+| $1/512 \approx 0.001953$ | `[Erd1962]` (1962) | Uniform random 2-coloring |
+| $0.001769$ | `[Tho1989]` (1989) | Orthogonal-geometry blow-ups |
+| $0.001720$ | `[Tho1997]` (1997) | XOR graph-product blow-up |
+| $2320651 \cdot 2^{-24} \cdot 3^{-4} < 0.001708$ | `[PPSS2024]` (2024) | 192-vertex Cayley blow-up (also proves $C_{89b} \ge 0.001524$) |
+| $0.0016870052$ | `[SK2026]` (2026, `82a6e4d`) | 192-part projected-gradient step graphon |
+| $2405659597/1427496763392 < 0.00168523$ | `[Pin2026]` (1 Nov 2026) | Symmetry-broken 192-part step graphon |
+| $10014541091180996983/6058287395472553279488 < 0.001653032$ | `[Pin2026r3]` (3 Nov 2026) | 256-part 4-layer folded-Hamming step graphon |
+| $15058298592194934908767847/9131939205947984819238469632 < 0.001648970526$ | `[Pin2026r4]` (3 Nov 2026) | 256-part binary Cayley step graphon on $\mathbb{F}_2^8$; lowest certified upper bound on `constants/89b.md` prior to `[Nutz2026]` |
+| **$62996970773869175491/38208246329257435856896 < 0.001648779435$** | **This work (`[Nutz2026]`, 27 Nov 2026)** | **512-part Rank-2 bilinear non-Cayley balanced sign-refinement, Pure Lean 4 `Init` proof** |
+
+*(Note: `constants/89b.md` also mentions an uncertified seminar announcement by Feinstein and Even-Zohar from RSA 2025 / Technion Jan 2026 for which no public certificate has been located. The theorem names `erdos_1962_k5_ramsey_multiplicity_new_world_record` and `beats_live_nov2026_world_record_Pin2026r4` are preserved verbatim from `cybergenesis621/math@a790712`; formally, the comparison theorem establishes a strict improvement over the cited `[Pin2026r4]` benchmark.)*
 
 ## Mathematical Construction
 

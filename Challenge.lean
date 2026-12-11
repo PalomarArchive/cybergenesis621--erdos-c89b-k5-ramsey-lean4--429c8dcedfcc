@@ -3,28 +3,36 @@ module
 /-!
 # Ramsey Multiplicity Constant of $K_5$ ($C_{89b}$): Upper Bound Challenge
 
-This standalone Pure Lean 4 `Init` Challenge (zero external dependencies) formalizes the finite
-upper bound for the Erdős (1962) Ramsey multiplicity constant of $K_5$, tracked as constant
-$C_{89b}$ in `teorth/optimizationproblems`:
+This standalone Pure Lean 4 `Init` Challenge (zero external dependencies) formalizes an upper
+bound for the Erdős (1962) Ramsey multiplicity constant of $K_5$, tracked as constant $C_{89b}$
+in `teorth/optimizationproblems`:
 $$C_{89b} := \lim_{n \to \infty} \frac{\min_{c} k_5(K_n, c)}{\binom{n}{5}}
   \le \frac{62996970773869175491}{38208246329257435856896}
   = 0.00164877943444449888\ldots < 0.001648779435.$$
 
-Rather than relying on real analysis or `Filter.limsup`, the theorems below state the strictly
-stronger uniform finite-$N$ integer inequality directly for **every** $N \ge 5$: there exists a
-symmetric 2-edge-coloring $c : \mathrm{Fin}\,N \to \mathrm{Fin}\,N \to \mathrm{Bool}$ of $K_N$
-whose monochromatic $K_5$ count (`monoK5Count N c`) satisfies the exact rational and 12-digit
-decimal bounds against `choose5 N` (certified to equal $\binom{N}{5}$ by `choose5_formula`).
-Diagonal entries `c i i` are never read because `count5Tuples` sums strictly over ordered 5-tuples
-`i0 < i1 < i2 < i3 < i4 < N`.
+Rather than introducing real analysis or `Filter.limsup`, the theorems below state an
+**equivalent finite-size formulation** directly in `Nat` for **every** $N \ge 5$: for any
+$M \ge N \ge 5$, restricting a minimizing 2-edge-coloring of $K_M$ to a uniformly sampled
+$N$-vertex subset preserves its monochromatic $K_5$ density in expectation, so
+$\min_c k_5(K_N, c)/\binom{N}{5}$ is monotonically non-decreasing in $N$ and bounded above by
+its limit $C_{89b}$. Proving that for every $N \ge 5$ there exists a symmetric 2-edge-coloring
+$c : \mathrm{Fin}\,N \to \mathrm{Fin}\,N \to \mathrm{Bool}$ of $K_N$ whose monochromatic $K_5$
+count (`monoK5Count N c`) satisfies the exact rational and 12-digit decimal bounds against
+`choose5 N` (certified to equal $\binom{N}{5}$ by `choose5_formula`) is therefore equivalent to
+the asymptotic bound $C_{89b} \le 62996970773869175491 / 38208246329257435856896 < 0.001648779435$,
+with the finite inequalities verified directly in Lean. Diagonal entries `c i i` are never read
+because `count5Tuples` sums strictly over ordered 5-tuples `i0 < i1 < i2 < i3 < i4 < N`.
 
-The four compared theorems certify:
+The four compared theorems (declaration names preserved verbatim from the 27 November 2026 release
+`cybergenesis621/math@a790712`) certify:
 1. `ErdosC89b.erdos_1962_k5_ramsey_multiplicity_new_world_record`:
    for all $N \ge 5$, $\exists c$ symmetric with
    $38208246329257435856896 \cdot \mathrm{monoK5Count}\,N\,c \le 62996970773869175491 \cdot \mathrm{choose5}\,N$.
 2. `ErdosC89b.beats_live_nov2026_world_record_Pin2026r4`:
-   exact cross-multiplied strict inequality showing our rational bound improves `[Pin2026r4]`
-   ($15058298592194934908767847 / 9131939205947984819238469632$).
+   exact cross-multiplied strict inequality showing our rational bound strictly improves the cited
+   `[Pin2026r4]` benchmark ($15058298592194934908767847 / 9131939205947984819238469632$, the
+   lowest certified upper bound listed on `teorth/optimizationproblems` `constants/89b.md` as of
+   27 November 2026; see `README.md` for the full dated table of competing bounds).
 3. `ErdosC89b.erdos_1962_k5_ramsey_multiplicity_decimal_bound`:
    for all $N \ge 5$, $\exists c$ symmetric with
    $10^{12} \cdot \mathrm{monoK5Count}\,N\,c < 1648779435 \cdot \mathrm{choose5}\,N$.

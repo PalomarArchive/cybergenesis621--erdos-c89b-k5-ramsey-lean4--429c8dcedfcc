@@ -1,18 +1,19 @@
 module
 
 /-
-  Erdos (1962) Ramsey Multiplicity Constant of K_5 (C_{89b}) — New World Record
-  =============================================================================
+  Erdos (1962) Ramsey Multiplicity Constant of K_5 (C_{89b}) — Certified Upper Bound
+  ==================================================================================
   Proves for ALL N >= 5 that there exists a symmetric 2-coloring of K_N whose
   monochromatic K_5 count satisfies:
 
     monoK5Count N c / choose5 N <= 62996970773869175491 / 38208246329257435856896
                                  = 0.0016487794344445... < 0.001648779435
 
-  strictly improving the live Nov 27, 2026 world record Pin2026r4
-  (15058298592194934908767847 / 9131939205947984819238469632 = 0.0016489705256017...)
-  by -1.910912 * 10^-7 via a Rank-2 Bilinear Non-Cayley Quartic C_4-Frustration
-  Balanced Sign-Refinement on 512 parts.
+  strictly improving the cited Pin2026r4 benchmark
+  (15058298592194934908767847 / 9131939205947984819238469632 = 0.0016489705256017...,
+  the lowest upper bound listed on teorth/optimizationproblems constants/89b.md as of
+  27 November 2026) by -1.910912 * 10^-7 via a Rank-2 Bilinear Non-Cayley Quartic
+  C_4-Frustration Balanced Sign-Refinement on 512 parts.
 
   100% Pure Lean 4 Init: zero external libraries, zero placeholders,
   zero compiler-trusted evaluation, standard Lean foundations only.
@@ -4918,9 +4919,10 @@ theorem homK5_R512_total :
     rfl
   exact Int.ofNat.inj hsum
 
-/-- HEADLINE THEOREM 1 — NEW WORLD RECORD FOR ERDOS (1962) K_5 RAMSEY MULTIPLICITY (C_{89b}):
+/-- HEADLINE THEOREM 1 — EXACT RATIONAL UPPER BOUND FOR ERDOS (1962) K_5 RAMSEY MULTIPLICITY (C_{89b}):
     For every N >= 5, there exists a symmetric 2-coloring of K_N with monochromatic K_5 density
-    at most 62996970773869175491 / 38208246329257435856896 (= 0.0016487794344445...). -/
+    at most 62996970773869175491 / 38208246329257435856896 (= 0.0016487794344445...).
+    (Declaration name preserved verbatim from cybergenesis621/math@a790712.) -/
 public theorem erdos_1962_k5_ramsey_multiplicity_new_world_record (N : Nat) (_hN : 5 ≤ N) :
     ∃ c : Fin N → Fin N → Bool,
       (∀ i j, c i j = c j i) ∧
@@ -4936,8 +4938,11 @@ public theorem erdos_1962_k5_ramsey_multiplicity_new_world_record (N : Nat) (_hN
   rw [Nat.mul_comm (choose5 N)] at hred
   exact hred
 
-/-- HEADLINE THEOREM 2 — STRICT IMPROVEMENT OVER THE LIVE NOV 27, 2026 WORLD RECORD Pin2026r4:
-    62996970773869175491 / 38208246329257435856896 < 15058298592194934908767847 / 9131939205947984819238469632. -/
+/-- HEADLINE THEOREM 2 — STRICT IMPROVEMENT OVER THE CITED Pin2026r4 BENCHMARK:
+    62996970773869175491 / 38208246329257435856896 < 15058298592194934908767847 / 9131939205947984819238469632.
+    (Pin2026r4 was the lowest certified upper bound recorded in teorth/optimizationproblems
+    constants/89b.md as of 27 November 2026; declaration name preserved verbatim from
+    cybergenesis621/math@a790712.) -/
 public theorem beats_live_nov2026_world_record_Pin2026r4 :
     62996970773869175491 * 9131939205947984819238469632 < 15058298592194934908767847 * 38208246329257435856896 := by
   decide

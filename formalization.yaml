@@ -4,11 +4,13 @@ project:
   name: Upper Bound C_89b <= 62996970773869175491 / 38208246329257435856896 (< 0.001648779435) for the Ramsey Multiplicity of K_5
   description: >-
     Self-contained standalone Pure Lean 4 Init formalization (zero Mathlib or external dependencies)
-    proving the uniform finite-N upper bound for the Erdős (1962) Ramsey multiplicity constant C_89b
-    of K_5: for every N >= 5, there exists a symmetric 2-edge-coloring c of K_N whose monochromatic
-    K_5 count satisfies monoK5Count N c / choose5 N <= 62996970773869175491 / 38208246329257435856896
-    = 0.00164877943444449888... < 0.001648779435, strictly improving [Pin2026r4]
-    (15058298592194934908767847 / 9131939205947984819238469632 = 0.0016489705256017...) by
+    proving an upper bound for the Erdős (1962) Ramsey multiplicity constant C_89b of K_5 via its
+    equivalent uniform finite-N formulation: for every N >= 5, there exists a symmetric
+    2-edge-coloring c of K_N whose monochromatic K_5 count satisfies monoK5Count N c / choose5 N <=
+    62996970773869175491 / 38208246329257435856896 = 0.00164877943444449888... < 0.001648779435,
+    strictly improving the cited [Pin2026r4] benchmark
+    (15058298592194934908767847 / 9131939205947984819238469632 = 0.0016489705256017..., the lowest
+    upper bound listed on teorth/optimizationproblems constants/89b.md as of 27 November 2026) by
     -1.910911572138e-7. The witness is a 512-part Rank-2 bilinear non-Cayley balanced sign-refinement
     of [Pin2026r4]'s 256-part binary Cayley step graphon on F_2^8, exploiting the hidden bipartiteness
     of the 16 fractional offsets (<73, z> = 1 mod 2) so that balanced sign-refinement annihilates all
@@ -68,8 +70,10 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: >-
-      Prior best upper bound (15058298592194934908767847 / 9131939205947984819238469632 < 0.001648970526)
-      whose 256-part binary Cayley step graphon is refined by our 512-part non-Cayley balanced sign-refinement.
+      Cited benchmark upper bound (15058298592194934908767847 / 9131939205947984819238469632 <
+      0.001648970526, dated 3 November 2026), which was the lowest certified upper bound recorded on
+      teorth/optimizationproblems constants/89b.md as of 27 November 2026; its 256-part binary Cayley
+      step graphon is refined by our 512-part non-Cayley balanced sign-refinement.
   - title: On the number of complete subgraphs contained in certain graphs
     authors:
       - Paul Erdős
@@ -166,17 +170,27 @@ automation:
     standard axioms only, zero sorry, and zero native_decide.
 fidelity:
   divergences: >-
-    Instead of defining C_89b via Mathlib's Real and Filter.limsup, Challenge.lean states the
-    strictly stronger uniform finite-N cross-multiplied Nat inequalities for every N >= 5:
+    Instead of defining C_89b via Mathlib's Real and Filter.limsup, Challenge.lean proves an
+    equivalent finite-size formulation directly in cross-multiplied Nat arithmetic for every N >= 5:
     38208246329257435856896 * monoK5Count N c <= 62996970773869175491 * choose5 N and
     1000000000000 * monoK5Count N c < 1648779435 * choose5 N, accompanied by choose5_formula proving
-    120 * choose5 N = N*(N-1)*(N-2)*(N-3)*(N-4). Taking N -> infinity immediately yields
-    C_89b <= 62996970773869175491 / 38208246329257435856896 < 0.001648779435. Edge colorings are
-    represented as total symmetric functions c : Fin N -> Fin N -> Bool; diagonal values c i i are
-    never accessed because count5Tuples sums strictly over i0 < i1 < i2 < i3 < i4 < N. In
-    erdos_1962_k5_ramsey_multiplicity_new_world_record, the hypothesis _hN : 5 <= N restricts to the
-    non-vacuous regime choose5 N > 0 (for N < 5 both sides are 0); in the strict decimal bound
-    erdos_1962_k5_ramsey_multiplicity_decimal_bound, hN : 5 <= N is essential.
+    120 * choose5 N = N*(N-1)*(N-2)*(N-3)*(N-4). Because restricting a minimizing 2-coloring of K_M
+    (M >= N >= 5) to a uniformly sampled N-vertex subset preserves monochromatic K_5 density in
+    expectation, min_c k_5(K_N, c) / C(N, 5) is monotonically non-decreasing in N and bounded above
+    by its limit C_89b; thus the uniform finite-N bound for all N >= 5 is mathematically equivalent
+    to C_89b <= 62996970773869175491 / 38208246329257435856896 < 0.001648779435, with the finite
+    inequalities proved directly in Lean. Edge colorings are represented as total symmetric functions
+    c : Fin N -> Fin N -> Bool; diagonal values c i i are never accessed because count5Tuples sums
+    strictly over i0 < i1 < i2 < i3 < i4 < N. In erdos_1962_k5_ramsey_multiplicity_new_world_record,
+    the hypothesis _hN : 5 <= N restricts to the non-vacuous regime choose5 N > 0 (for N < 5 both
+    sides are 0); in the strict decimal bound erdos_1962_k5_ramsey_multiplicity_decimal_bound,
+    hN : 5 <= N is essential. The declaration identifiers
+    erdos_1962_k5_ramsey_multiplicity_new_world_record and beats_live_nov2026_world_record_Pin2026r4
+    are preserved verbatim from the 27 November 2026 release cybergenesis621/math@a790712; the formal
+    comparison theorem certifies strict improvement over the cited [Pin2026r4] benchmark (lowest
+    upper bound listed on teorth/optimizationproblems constants/89b.md as of 27 November 2026 and
+    through 11 December 2026; README.md documents the full dated table of competing bounds including
+    the uncertified [FE2025/2026] announcement).
 review:
   status: author-verified
   reviewers:
